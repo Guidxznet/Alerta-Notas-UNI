@@ -39,7 +39,7 @@ def extraer_texto_pdf(ruta_pdf):
 
 def revisar_notas():
     with sync_playwright() as p:
-        # IMPORTANTE: headless=True porque GitHub Actions no tiene pantalla visible
+        # headless=True porque GitHub Actions no tiene pantalla visible
         browser = p.chromium.launch(headless=True) 
         
         if os.path.exists(SESION_FILE):
@@ -48,26 +48,28 @@ def revisar_notas():
             context = browser.new_context()
 
         page = context.new_page()
-        print("Yendo al reporte de notas...")
-        page.goto(URL_NOTAS)
+        print("Verificando estado de la sesión...")
+        
+        # 1. Vamos al login primero para evitar el error de "Download is starting"
+        page.goto(URL_LOGIN)
         page.wait_for_load_state("networkidle")
         time.sleep(2) 
 
-        if "login" in page.url:
-            print("Sesión expirada. Iniciando sesión...")
+        # 2. Si el cuadro de código está visible, necesitamos iniciar sesión
+        if page.locator("#txt-codigo").is_visible():
+            print("Sesión expirada o no existe. Iniciando sesión...")
             page.locator("#txt-codigo").fill(USUARIO_UNI) 
             page.locator("#txt-password").fill(CONTRASENA_UNI)
             page.keyboard.press("Enter")
             page.wait_for_load_state("networkidle")
             time.sleep(3)
             
+            # Guardamos la sesión
             context.storage_state(path=SESION_FILE)
-            page.goto(URL_NOTAS)
-            page.wait_for_load_state("networkidle")
-            time.sleep(2)
+        else:
+            print("¡Sesión activa detectada!")
 
-        print("¡Estamos en la sección de notas!")
-        
+        # 3. Descargamos el PDF directamente con una petición en segundo plano
         print("Descargando el PDF directamente desde el enlace...")
         try:
             respuesta = context.request.get(URL_NOTAS)
