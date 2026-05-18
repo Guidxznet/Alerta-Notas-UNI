@@ -3,6 +3,7 @@ import time
 import os
 import pdfplumber
 import requests
+import re  # <--- Esta es la nueva herramienta que filtra textos
 
 # Configuraciones
 SESION_FILE = "sesion_uni.json"
@@ -35,11 +36,15 @@ def extraer_texto_pdf(ruta_pdf):
     with pdfplumber.open(ruta_pdf) as pdf:
         for pagina in pdf.pages:
             texto_completo += pagina.extract_text()
-    return texto_completo
+            
+    # AQUÍ ESTÁ LA MAGIA: Borramos el patrón de fecha y hora que siempre cambia
+    # Busca algo como "18/05/2026 12:30:43" y lo reemplaza por nada ("")
+    texto_limpio = re.sub(r'\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2}', '', texto_completo)
+    
+    return texto_limpio
 
 def revisar_notas():
     with sync_playwright() as p:
-        # headless=True porque GitHub Actions no tiene pantalla visible
         browser = p.chromium.launch(headless=True) 
         
         if os.path.exists(SESION_FILE):
@@ -50,12 +55,10 @@ def revisar_notas():
         page = context.new_page()
         print("Verificando estado de la sesión...")
         
-        # 1. Vamos al login primero para evitar el error de "Download is starting"
         page.goto(URL_LOGIN)
         page.wait_for_load_state("networkidle")
         time.sleep(2) 
 
-        # 2. Si el cuadro de código está visible, necesitamos iniciar sesión
         if page.locator("#txt-codigo").is_visible():
             print("Sesión expirada o no existe. Iniciando sesión...")
             page.locator("#txt-codigo").fill(USUARIO_UNI) 
@@ -63,13 +66,10 @@ def revisar_notas():
             page.keyboard.press("Enter")
             page.wait_for_load_state("networkidle")
             time.sleep(3)
-            
-            # Guardamos la sesión
             context.storage_state(path=SESION_FILE)
         else:
             print("¡Sesión activa detectada!")
 
-        # 3. Descargamos el PDF directamente con una petición en segundo plano
         print("Descargando el PDF directamente desde el enlace...")
         try:
             respuesta = context.request.get(URL_NOTAS)
@@ -84,7 +84,7 @@ def revisar_notas():
                 with open(NOTAS_TXT, "w", encoding="utf-8") as f:
                     f.write(texto_nuevo)
                 print("Primera ejecución. Notas guardadas para futuras comparaciones.")
-                enviar_mensaje_telegram("🤖 Alerta Notas UNI: Sistema iniciado correctamente. Te avisaré cuando suban una nota.")
+                enviar_mensaje_telegram("🤖 Alerta Notas UNI: Filtro de hora activado. Solo te avisaré de notas reales.")
             else:
                 with open(NOTAS_TXT, "r", encoding="utf-8") as f:
                     texto_viejo = f.read()
