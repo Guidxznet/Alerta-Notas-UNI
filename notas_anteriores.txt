@@ -29,8 +29,8 @@ TE302W - DISEÑO ASISTIDO POR COMPUTADOR-
 Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
 PRACTICA 1 20 Veinte -- -- 08/04/2026 21/05/2026
 PRACTICA 2 17 Diecisiete -- -- 29/04/2026 21/05/2026
-PRACTICA 3 00 Evaluación no rendida -- --
-PRACTICA 4 00 Evaluación no rendida -- --
+PRACTICA 3 20 Veinte -- -- 20/05/2026 10/06/2026
+PRACTICA 4 20 Veinte -- -- 03/06/2026 10/06/2026
 MONOGRAFIA 1 00 Evaluación no rendida -- --
 MONOGRAFIA 2 00 Evaluación no rendida -- --
 LABORATORIO 1 00 Evaluación no rendida -- --
