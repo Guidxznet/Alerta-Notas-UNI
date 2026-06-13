@@ -50,7 +50,7 @@ TE401V - TERMODINAMICA-
 Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
 PRACTICA 1 14 Catorce -- -- 17/04/2026 17/04/2026
 PRACTICA 2 13 Trece -- -- 08/05/2026 13/05/2026
-PRACTICA 3 00 Evaluación no rendida -- --
+PRACTICA 3 06 Seis -- -- 12/06/2026 13/06/2026
 PRACTICA 4 00 Evaluación no rendida -- --
 EXAMEN PARCIAL 16 Dieciséis -- -- 15/05/2026 15/05/2026
 EXAMEN FINAL 00 Evaluación no rendida -- --
