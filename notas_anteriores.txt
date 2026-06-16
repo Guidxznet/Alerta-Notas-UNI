@@ -19,7 +19,7 @@ BEG01U - ECONOMIA GENERAL-
 Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
 PRACTICA 1 16 Dieciséis -- -- 15/04/2026 28/04/2026
 PRACTICA 2 16 Dieciséis -- -- 06/05/2026 14/05/2026
-PRACTICA 3 00 Evaluación no rendida -- --
+PRACTICA 3 15 Quince -- -- 16/06/2026 16/06/2026
 PRACTICA 4 00 Evaluación no rendida -- --
 EXAMEN PARCIAL 12 Doce -- -- 13/05/2026 14/05/2026
 EXAMEN FINAL 00 Evaluación no rendida -- --
