@@ -73,7 +73,7 @@ PRACTICA 4 10 Diez -- -- 15/06/2026 18/06/2026
 PRACTICA 5 00 Evaluación no rendida -- --
 LABORATORIO 1 13 Trece -- -- 27/04/2026 16/05/2026
 LABORATORIO 2 13 Trece -- -- 18/05/2026 12/06/2026
-LABORATORIO 3 00 Evaluación no rendida -- --
+LABORATORIO 3 17 Diecisiete -- -- 25/05/2026 19/06/2026
 LABORATORIO 4 00 Evaluación no rendida -- --
 LABORATORIO 5 00 Evaluación no rendida -- --
 EXAMEN PARCIAL 12 Doce -- -- 11/05/2026 18/05/2026
