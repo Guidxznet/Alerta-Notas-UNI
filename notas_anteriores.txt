@@ -14,7 +14,7 @@ PRACTICA 4 00 Evaluación no rendida -- --
 EXAMEN PARCIAL 15 Quince -- -- 05/06/2026 15/06/2026
 EXAMEN FINAL 00 Evaluación no rendida -- --
 EXAMEN SUSTITUTORIO 00 Evaluación no rendida -- --
-Promedio Practicas Promedio Final
+Promedio Practicas 16.333 Promedio Final 10.4
 BEG01U - ECONOMIA GENERAL-
 Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
 PRACTICA 1 16 Dieciséis -- -- 15/04/2026 28/04/2026
@@ -24,7 +24,7 @@ PRACTICA 4 00 Evaluación no rendida -- --
 EXAMEN PARCIAL 12 Doce -- -- 13/05/2026 14/05/2026
 EXAMEN FINAL 00 Evaluación no rendida -- --
 EXAMEN SUSTITUTORIO 00 Evaluación no rendida -- --
-Promedio Practicas Promedio Final
+Promedio Practicas 15.666 Promedio Final 6.9
 TE302W - DISEÑO ASISTIDO POR COMPUTADOR-
 Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
 PRACTICA 1 20 Veinte -- -- 08/04/2026 21/05/2026
@@ -35,7 +35,7 @@ MONOGRAFIA 1 00 Evaluación no rendida -- --
 MONOGRAFIA 2 00 Evaluación no rendida -- --
 LABORATORIO 1 00 Evaluación no rendida -- --
 LABORATORIO 2 00 Evaluación no rendida -- --
-Promedio Practicas Promedio Final
+Promedio Practicas 8.571 Promedio Final 8.5
 FB301V - MATEMATICA DISCRETA-
 Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
 PRACTICA 1 14 Catorce -- -- 20/04/2026 24/04/2026
@@ -45,7 +45,7 @@ PRACTICA 4 00 Evaluación no rendida -- --
 EXAMEN PARCIAL 17 Diecisiete -- -- 11/05/2026 12/05/2026
 EXAMEN FINAL 00 Evaluación no rendida -- --
 EXAMEN SUSTITUTORIO 00 Evaluación no rendida -- --
-Promedio Practicas Promedio Final
+Promedio Practicas 15.666 Promedio Final 10.8
 TE401V - TERMODINAMICA-
 Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
 PRACTICA 1 14 Catorce -- -- 17/04/2026 17/04/2026
@@ -55,7 +55,7 @@ PRACTICA 4 00 Evaluación no rendida -- --
 EXAMEN PARCIAL 16 Dieciséis -- -- 15/05/2026 15/05/2026
 EXAMEN FINAL 00 Evaluación no rendida -- --
 EXAMEN SUSTITUTORIO 00 Evaluación no rendida -- --
-Promedio Practicas Promedio Final
+Promedio Practicas 11 Promedio Final 6.7
 BFI01W - FISICA I-
 Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha RegistroUNIVERSIDAD NACIONAL DE INGENIERÍA
 __________________________________________________________________________________________________________
@@ -79,10 +79,10 @@ LABORATORIO 5 00 Evaluación no rendida -- --
 EXAMEN PARCIAL 12 Doce -- -- 11/05/2026 18/05/2026
 EXAMEN FINAL 00 Evaluación no rendida -- --
 EXAMEN SUSTITUTORIO 00 Evaluación no rendida -- --
-Promedio Practicas Promedio Final
+Promedio Practicas 14.75 Promedio Final 6.6
 HU201U - SOCIOLOGIA-
 Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
 EXAMEN PARCIAL 18 Dieciocho -- -- 12/05/2026 16/05/2026
 EXAMEN FINAL 00 Evaluación no rendida -- --
 EXAMEN SUSTITUTORIO 00 Evaluación no rendida -- --
-Promedio Practicas Promedio Final
+Promedio Practicas Promedio Final 6
