@@ -10,11 +10,11 @@ Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
 PRACTICA 1 16 Dieciséis -- -- 17/04/2026 02/05/2026
 PRACTICA 2 15 Quince -- -- 08/05/2026 26/06/2026
 PRACTICA 3 18 Dieciocho -- -- 12/06/2026 28/06/2026
-PRACTICA 4 00 Evaluación no rendida -- --
+PRACTICA 4 18 Dieciocho -- -- 26/06/2026 02/07/2026
 EXAMEN PARCIAL 15 Quince -- -- 05/06/2026 15/06/2026
 EXAMEN FINAL 00 Evaluación no rendida -- --
 EXAMEN SUSTITUTORIO 00 Evaluación no rendida -- --
-Promedio Practicas 16.333 Promedio Final 10.4
+Promedio Practicas 17.333 Promedio Final 10.7
 BEG01U - ECONOMIA GENERAL-
 Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
 PRACTICA 1 16 Dieciséis -- -- 15/04/2026 28/04/2026
