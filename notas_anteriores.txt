@@ -41,7 +41,7 @@ Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
 PRACTICA 1 14 Catorce -- -- 20/04/2026 24/04/2026
 PRACTICA 2 20 Veinte -- -- 04/05/2026 07/05/2026
 PRACTICA 3 13 Trece -- -- 15/06/2026 17/06/2026
-PRACTICA 4 00 Evaluación no rendida -- --
+PRACTICA 4 11 Once -- -- 30/06/2026 02/07/2026
 EXAMEN PARCIAL 17 Diecisiete -- -- 11/05/2026 12/05/2026
 EXAMEN FINAL 00 Evaluación no rendida -- --
 EXAMEN SUSTITUTORIO 00 Evaluación no rendida -- --
