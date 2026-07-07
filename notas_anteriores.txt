@@ -35,7 +35,7 @@ MONOGRAFIA 1 15 Quince -- -- 17/06/2026 04/07/2026
 MONOGRAFIA 2 00 Evaluación no rendida -- --
 LABORATORIO 1 00 Evaluación no rendida -- --
 LABORATORIO 2 00 Evaluación no rendida -- --
-Promedio Practicas 8.571 Promedio Final 8.5
+Promedio Practicas 10.714 Promedio Final 10.7
 FB301V - MATEMATICA DISCRETA-
 Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
 PRACTICA 1 14 Catorce -- -- 20/04/2026 24/04/2026
