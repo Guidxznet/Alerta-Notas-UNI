@@ -32,10 +32,10 @@ PRACTICA 2 17 Diecisiete -- -- 29/04/2026 21/05/2026
 PRACTICA 3 20 Veinte -- -- 20/05/2026 10/06/2026
 PRACTICA 4 20 Veinte -- -- 03/06/2026 10/06/2026
 MONOGRAFIA 1 15 Quince -- -- 17/06/2026 04/07/2026
-MONOGRAFIA 2 00 Evaluación no rendida -- --
-LABORATORIO 1 00 Evaluación no rendida -- --
-LABORATORIO 2 00 Evaluación no rendida -- --
-Promedio Practicas 10.714 Promedio Final 10.7
+MONOGRAFIA 2 20 Veinte -- -- 15/06/2026 12/07/2026
+LABORATORIO 1 20 Veinte -- -- 22/06/2026 12/07/2026
+LABORATORIO 2 18 Dieciocho -- -- 06/07/2026 12/07/2026
+Promedio Practicas 19 Promedio Final 19
 FB301V - MATEMATICA DISCRETA-
 Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
 PRACTICA 1 14 Catorce -- -- 20/04/2026 24/04/2026
