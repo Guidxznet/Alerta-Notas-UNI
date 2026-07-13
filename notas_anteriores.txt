@@ -75,11 +75,11 @@ LABORATORIO 1 13 Trece -- -- 27/04/2026 16/05/2026
 LABORATORIO 2 13 Trece -- -- 18/05/2026 12/06/2026
 LABORATORIO 3 17 Diecisiete -- -- 25/05/2026 19/06/2026
 LABORATORIO 4 17 Diecisiete -- -- 12/06/2026 20/06/2026
-LABORATORIO 5 00 Evaluación no rendida -- --
+LABORATORIO 5 17 Diecisiete -- -- 22/06/2026 12/07/2026
 EXAMEN PARCIAL 12 Doce -- -- 11/05/2026 18/05/2026
 EXAMEN FINAL 16 Dieciséis -- -- 06/07/2026 10/07/2026
 EXAMEN SUSTITUTORIO 00 Evaluación no rendida -- --
-Promedio Practicas 15.25 Promedio Final 14.8
+Promedio Practicas 15.75 Promedio Final 14.9
 HU201U - SOCIOLOGIA-
 Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
 EXAMEN PARCIAL 18 Dieciocho -- -- 12/05/2026 16/05/2026
