@@ -39,7 +39,7 @@ PRACTICA 3 06 Seis -- -- 12/06/2026 13/06/2026
 PRACTICA 4 07 Siete -- -- 03/07/2026 05/07/2026
 EXAMEN PARCIAL 16 Dieciséis -- -- 15/05/2026 15/05/2026
 EXAMEN FINAL 10 Diez -- -- 10/07/2026 13/07/2026
-EXAMEN SUSTITUTORIO 00 Evaluación no rendida -- --
+EXAMEN SUSTITUTORIO 00 Evaluación no rendida -- -- 17/07/2026 19/07/2026
 Promedio Practicas 11.333 Promedio Final 11.8
 FB303U - CALCULO MULTIVARIABLE-
 Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
