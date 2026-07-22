@@ -49,8 +49,8 @@ PRACTICA 3 18 Dieciocho -- -- 12/06/2026 28/06/2026
 PRACTICA 4 18 Dieciocho -- -- 26/06/2026 02/07/2026
 EXAMEN PARCIAL 15 Quince -- -- 05/06/2026 15/06/2026
 EXAMEN FINAL 12 Doce -- -- 10/07/2026 15/07/2026
-EXAMEN SUSTITUTORIO 00 Evaluación no rendida -- --
-Promedio Practicas 17.333 Promedio Final 14.7
+EXAMEN SUSTITUTORIO 16 Dieciséis -- -- 17/07/2026 22/07/2026
+Promedio Practicas 17.333 Promedio Final 16.1
 TE302W - DISEÑO ASISTIDO POR COMPUTADOR-
 Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
 PRACTICA 1 20 Veinte -- -- 08/04/2026 21/05/2026
