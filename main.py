@@ -3,12 +3,12 @@ import time
 import os
 import pdfplumber
 import requests
-import re  # <--- Esta es la nueva herramienta que filtra textos
+import re  #Esta wea filtra textos bro 0 IA 100 Cerebro
 
 # Configuraciones
 SESION_FILE = "sesion_uni.json"
 URL_LOGIN = "https://alumnos.uni.edu.pe/login"
-URL_NOTAS = "https://alumnos.uni.edu.pe/informacion-academica/cursos/notas/reporte/20261"
+URL_NOTAS = "https://alumnos.uni.edu.pe/informacion-academica/cursos/notas/reporte/20262"
 NOTAS_TXT = "notas_anteriores.txt"
 
 # === DATOS SEGUROS (Se leerán desde GitHub Secrets) ===
@@ -37,7 +37,7 @@ def extraer_texto_pdf(ruta_pdf):
         for pagina in pdf.pages:
             texto_completo += pagina.extract_text()
             
-    # AQUÍ ESTÁ LA MAGIA: Borramos el patrón de fecha y hora que siempre cambia
+    # Aqui se borra las fechas porque eso siempre cambia y asi evitamos un error, fua q capo q sos guido
     # Busca algo como "18/05/2026 12:30:43" y lo reemplaza por nada ("")
     texto_limpio = re.sub(r'\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2}', '', texto_completo)
     
