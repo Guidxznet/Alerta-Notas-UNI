@@ -21,3 +21,13 @@ EXAMEN PARCIAL 00 Evaluación no rendida -- --
 EXAMEN FINAL 00 Evaluación no rendida -- --
 EXAMEN SUSTITUTORIO 00 Evaluación no rendida -- --
 Promedio Practicas Promedio Final
+SI205X - ALGORITMIA Y ESTRUCTURA DE DATOS-
+Evaluación Nota Letra Reclamo Letra Fecha Prueba Fecha Registro
+PRACTICA 1 17 Diecisiete -- -- 22/09/2026 29/09/2026
+PRACTICA 2 00 Evaluación no rendida -- --
+PRACTICA 3 00 Evaluación no rendida -- --
+PRACTICA 4 00 Evaluación no rendida -- --
+EXAMEN PARCIAL 00 Evaluación no rendida -- --
+EXAMEN FINAL 00 Evaluación no rendida -- --
+EXAMEN SUSTITUTORIO 00 Evaluación no rendida -- --
+Promedio Practicas Promedio Final
