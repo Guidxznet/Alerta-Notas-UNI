@@ -11,7 +11,7 @@ URL_LOGIN = "https://alumnos.uni.edu.pe/login"
 URL_NOTAS = "https://alumnos.uni.edu.pe/informacion-academica/cursos/notas/reporte/20262"
 NOTAS_TXT = "notas_anteriores.txt"
 
-# Firma de navegador real para evitar bloqueos de reCAPTCHA
+# Firma de navegador real
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 
 # === DATOS SEGUROS (Se leerán desde GitHub Secrets) ===
@@ -50,40 +50,31 @@ def extraer_texto_pdf(ruta_pdf):
     return texto_limpio
 
 def realizar_login(page, context):
-    print("Iniciando sesión en el portal de la UNI...")
+    print("Navegando al login de la UNI...")
     page.goto(URL_LOGIN, wait_until="networkidle")
-    time.sleep(3) # Espera necesaria para cargar tokens de reCAPTCHA v3
+    time.sleep(2)
 
     if page.locator("#txt-codigo").is_visible():
+        print("Ingresando datos de acceso...")
         page.locator("#txt-codigo").fill(USUARIO_UNI) 
         page.locator("#txt-password").fill(CONTRASENA_UNI)
         time.sleep(1)
-
-        # Intentar clic en botón de ingresar si existe, o presionar Enter
-        boton_login = page.locator("button[type='submit'], #btn-ingresar, .btn-primary")
-        if boton_login.count() > 0 and boton_login.first.is_visible():
-            boton_login.first.click()
-        else:
-            page.keyboard.press("Enter")
-
+        page.keyboard.press("Enter")
         page.wait_for_load_state("networkidle")
-        time.sleep(4)
+        time.sleep(3)
         context.storage_state(path=SESION_FILE)
-        print("Sesión iniciada y guardada correctamente.")
+        print("Sesión guardada exitosamente.")
 
-def obtener_pdf_notas(page):
-    """Navega a la URL del reporte capturando la descarga nativa del PDF"""
-    ruta_temp = "temporal_notas.pdf"
-    with page.expect_download(timeout=15000) as download_info:
-        page.goto(URL_NOTAS)
-    
-    download = download_info.value
-    download.save_as(ruta_temp)
-    return ruta_temp
+def obtener_pdf_bytes(page):
+    """Pide el reporte directamente usando la cookie activa del navegador"""
+    respuesta = page.request.get(URL_NOTAS)
+    contenido = respuesta.body()
+    if contenido.startswith(b"%PDF"):
+        return contenido
+    return None
 
 def revisar_notas():
     with sync_playwright() as p:
-        # Modo camuflado para evitar reCAPTCHA v3
         browser = p.chromium.launch(
             headless=True,
             args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-blink-features=AutomationControlled"]
@@ -97,36 +88,44 @@ def revisar_notas():
         page = context.new_page()
 
         try:
-            # Si no hay archivo de sesión guardado, logueamos primero
             if not os.path.exists(SESION_FILE):
                 realizar_login(page, context)
 
-            print("Descargando el PDF de notas...")
-            try:
-                ruta_temporal_pdf = obtener_pdf_notas(page)
-            except Exception:
-                print("La descarga directa falló (sesión expirada o reCAPTCHA). Reintentando login desde cero...")
+            print("Descargando PDF de notas...")
+            pdf_bytes = obtener_pdf_bytes(page)
+
+            # Si devuelve HTML (sesión caducada), fuerza un login nuevo
+            if not pdf_bytes:
+                print("Sesión expirada o invalida. Reintentando login desde cero...")
                 if os.path.exists(SESION_FILE):
                     os.remove(SESION_FILE)
                 
                 context = browser.new_context(user_agent=USER_AGENT)
+                page = context.remove_page() if hasattr(context, 'remove_page') else None
                 page = context.new_page()
                 realizar_login(page, context)
-                ruta_temporal_pdf = obtener_pdf_notas(page)
+                pdf_bytes = obtener_pdf_bytes(page)
 
+            if not pdf_bytes:
+                raise Exception("El servidor no devolvió un PDF. Revisa si el ciclo '20262' ya está activo en tu portal.")
+
+            ruta_temporal_pdf = "temporal_notas.pdf"
+            with open(ruta_temporal_pdf, "wb") as f:
+                f.write(pdf_bytes)
+                
             texto_nuevo = extraer_texto_pdf(ruta_temporal_pdf)
             
             if not os.path.exists(NOTAS_TXT):
                 with open(NOTAS_TXT, "w", encoding="utf-8") as f:
                     f.write(texto_nuevo)
                 print("Primera ejecución completada exitosamente.")
-                enviar_mensaje_telegram("🤖 Alerta Notas UNI: Conexión restablecida y sistema listo.")
+                enviar_mensaje_telegram("🤖 Alerta Notas UNI: Sistema restablecido y funcionando.")
             else:
                 with open(NOTAS_TXT, "r", encoding="utf-8") as f:
                     texto_viejo = f.read()
                 
                 if texto_nuevo == texto_viejo:
-                    print("=> [ALERTA] No hay cambios. Tus notas siguen siendo las mismas.")
+                    print("=> [ALERTA] No hay cambios en las notas.")
                 else:
                     print("=> [ALERTA ¡ALTA!] ¡TUS NOTAS SE HAN ACTUALIZADO EN EL SISTEMA!")
                     enviar_mensaje_telegram("🚨 ¡ALERTA! Tus notas de la UNI se han actualizado en el sistema. ¡Entra a revisar!")
