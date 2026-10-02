@@ -3,7 +3,7 @@ import time
 import os
 import pdfplumber
 import requests
-import re  #Esta wea filtra textos bro 0 IA 100 Cerebro
+import re  # Esta wea filtra textos bro 0 IA 100 Cerebro
 
 # Configuraciones
 SESION_FILE = "sesion_uni.json"
@@ -35,13 +35,31 @@ def extraer_texto_pdf(ruta_pdf):
     texto_completo = ""
     with pdfplumber.open(ruta_pdf) as pdf:
         for pagina in pdf.pages:
-            texto_completo += pagina.extract_text()
+            texto_completo += pagina.extract_text() or ""
             
-    # Aqui se borra las fechas porque eso siempre cambia y asi evitamos un error, fua q capo q sos guido
-    # Busca algo como "18/05/2026 12:30:43" y lo reemplaza por nada ("")
+    # 1. Borra las fechas porque eso siempre cambia
     texto_limpio = re.sub(r'\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2}', '', texto_completo)
     
+    # 2. CENSURA: Oculta tu nombre y código antes de guardar en GitHub
+    texto_limpio = re.sub(r'ALUMNO\s*:\s*.*?(\s*ESPECIALIDAD)', r'ALUMNO : XXXXX\1', texto_limpio)
+    texto_limpio = re.sub(r'CÓDIGO\s*:\s*.*?(\s*PLAN DE ESTUDIO)', r'CÓDIGO : XXXXX\1', texto_limpio)
+    
     return texto_limpio
+
+def realizar_login(page, context):
+    print("Iniciando sesión en el portal de la UNI...")
+    page.goto(URL_LOGIN)
+    page.wait_for_load_state("networkidle")
+    time.sleep(2)
+
+    if page.locator("#txt-codigo").is_visible():
+        page.locator("#txt-codigo").fill(USUARIO_UNI) 
+        page.locator("#txt-password").fill(CONTRASENA_UNI)
+        page.keyboard.press("Enter")
+        page.wait_for_load_state("networkidle")
+        time.sleep(3)
+        context.storage_state(path=SESION_FILE)
+        print("Sesión iniciada y guardada correctamente.")
 
 def revisar_notas():
     with sync_playwright() as p:
@@ -53,38 +71,42 @@ def revisar_notas():
             context = browser.new_context()
 
         page = context.new_page()
-        print("Verificando estado de la sesión...")
         
-        page.goto(URL_LOGIN)
-        page.wait_for_load_state("networkidle")
-        time.sleep(2) 
-
-        if page.locator("#txt-codigo").is_visible():
-            print("Sesión expirada o no existe. Iniciando sesión...")
-            page.locator("#txt-codigo").fill(USUARIO_UNI) 
-            page.locator("#txt-password").fill(CONTRASENA_UNI)
-            page.keyboard.press("Enter")
-            page.wait_for_load_state("networkidle")
-            time.sleep(3)
-            context.storage_state(path=SESION_FILE)
-        else:
-            print("¡Sesión activa detectada!")
+        if not os.path.exists(SESION_FILE):
+            realizar_login(page, context)
 
         print("Descargando el PDF directamente desde el enlace...")
         try:
             respuesta = context.request.get(URL_NOTAS)
+            contenido = respuesta.body()
+
+            # ESCUDO ANTI-ERROR: Si la UNI devuelve HTML (sesión vencida), renueva la sesión solo
+            if not contenido.startswith(b"%PDF"):
+                print("La sesión caducó o la UNI devolvió HTML. Eliminando sesión antigua...")
+                if os.path.exists(SESION_FILE):
+                    os.remove(SESION_FILE)
+                
+                context = browser.new_context()
+                page = context.new_page()
+                realizar_login(page, context)
+                
+                respuesta = context.request.get(URL_NOTAS)
+                contenido = respuesta.body()
+
+                if not contenido.startswith(b"%PDF"):
+                    raise Exception("El portal de la UNI no devolvió un PDF (posible caída del sistema).")
+
             ruta_temporal_pdf = "temporal_notas.pdf"
-            
             with open(ruta_temporal_pdf, "wb") as f:
-                f.write(respuesta.body())
+                f.write(contenido)
                 
             texto_nuevo = extraer_texto_pdf(ruta_temporal_pdf)
             
             if not os.path.exists(NOTAS_TXT):
                 with open(NOTAS_TXT, "w", encoding="utf-8") as f:
                     f.write(texto_nuevo)
-                print("Primera ejecución. Notas guardadas para futuras comparaciones.")
-                enviar_mensaje_telegram("🤖 Alerta Notas UNI: Filtro de hora activado. Solo te avisaré de notas reales.")
+                print("Primera ejecución completada exitosamente.")
+                enviar_mensaje_telegram("🤖 Alerta Notas UNI: Sistema restablecido, datos censurados y listo para vigilar.")
             else:
                 with open(NOTAS_TXT, "r", encoding="utf-8") as f:
                     texto_viejo = f.read()
