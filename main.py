@@ -11,7 +11,7 @@ URL_LOGIN = "https://alumnos.uni.edu.pe/login"
 URL_NOTAS = "https://alumnos.uni.edu.pe/informacion-academica/cursos/notas/reporte/20262"
 NOTAS_TXT = "notas_anteriores.txt"
 
-# Firma de navegador real
+# Firma de navegador real para evitar bloqueos
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
 
 # === DATOS SEGUROS (Se leerán desde GitHub Secrets) ===
@@ -40,37 +40,46 @@ def extraer_texto_pdf(ruta_pdf):
         for pagina in pdf.pages:
             texto_completo += pagina.extract_text() or ""
             
-    # 1. Filtro de fecha y hora
+    # 1. Filtro de fecha y hora que cambia constantemente
     texto_limpio = re.sub(r'\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2}', '', texto_completo)
     
-    # 2. Filtro de privacidad
+    # 2. Filtro de privacidad (Censura nombre y código)
     texto_limpio = re.sub(r'ALUMNO\s*:\s*.*?(\s*ESPECIALIDAD)', r'ALUMNO : XXXXX\1', texto_limpio)
     texto_limpio = re.sub(r'CÓDIGO\s*:\s*.*?(\s*PLAN DE ESTUDIO)', r'CÓDIGO : XXXXX\1', texto_limpio)
     
     return texto_limpio
 
 def realizar_login(page, context):
-    print("Navegando al login de la UNI...")
+    print("Iniciando sesión en el portal de la UNI...")
     page.goto(URL_LOGIN, wait_until="networkidle")
     time.sleep(2)
 
     if page.locator("#txt-codigo").is_visible():
-        print("Ingresando datos de acceso...")
+        print("Ingresando credenciales...")
         page.locator("#txt-codigo").fill(USUARIO_UNI) 
         page.locator("#txt-password").fill(CONTRASENA_UNI)
         time.sleep(1)
-        page.keyboard.press("Enter")
+        
+        btn_login = page.locator("button[type='submit']")
+        if btn_login.count() > 0 and btn_login.first.is_visible():
+            btn_login.first.click()
+        else:
+            page.keyboard.press("Enter")
+            
         page.wait_for_load_state("networkidle")
         time.sleep(3)
+        
         context.storage_state(path=SESION_FILE)
-        print("Sesión guardada exitosamente.")
+        print("Sesión iniciada y guardada correctamente.")
 
-def obtener_pdf_bytes(page):
-    """Pide el reporte directamente usando la cookie activa del navegador"""
-    respuesta = page.request.get(URL_NOTAS)
-    contenido = respuesta.body()
-    if contenido.startswith(b"%PDF"):
-        return contenido
+def obtener_pdf_notas(page):
+    print(f"Navegando directamente al reporte: {URL_NOTAS}...")
+    respuesta = page.goto(URL_NOTAS, wait_until="commit")
+    time.sleep(2)
+    if respuesta:
+        contenido = respuesta.body()
+        if contenido.startswith(b"%PDF"):
+            return contenido
     return None
 
 def revisar_notas():
@@ -91,23 +100,21 @@ def revisar_notas():
             if not os.path.exists(SESION_FILE):
                 realizar_login(page, context)
 
-            print("Descargando PDF de notas...")
-            pdf_bytes = obtener_pdf_bytes(page)
+            pdf_bytes = obtener_pdf_notas(page)
 
-            # Si devuelve HTML (sesión caducada), fuerza un login nuevo
+            # Si la sesión expira o redirige a login, limpiamos y reintentamos desde cero
             if not pdf_bytes:
-                print("Sesión expirada o invalida. Reintentando login desde cero...")
+                print("Sesión expirada o redirigida. Reintentando login desde cero...")
                 if os.path.exists(SESION_FILE):
                     os.remove(SESION_FILE)
                 
                 context = browser.new_context(user_agent=USER_AGENT)
-                page = context.remove_page() if hasattr(context, 'remove_page') else None
                 page = context.new_page()
                 realizar_login(page, context)
-                pdf_bytes = obtener_pdf_bytes(page)
+                pdf_bytes = obtener_pdf_notas(page)
 
             if not pdf_bytes:
-                raise Exception("El servidor no devolvió un PDF. Revisa si el ciclo '20262' ya está activo en tu portal.")
+                raise Exception("El servidor no devolvió el PDF de notas tras el inicio de sesión.")
 
             ruta_temporal_pdf = "temporal_notas.pdf"
             with open(ruta_temporal_pdf, "wb") as f:
@@ -119,7 +126,7 @@ def revisar_notas():
                 with open(NOTAS_TXT, "w", encoding="utf-8") as f:
                     f.write(texto_nuevo)
                 print("Primera ejecución completada exitosamente.")
-                enviar_mensaje_telegram("🤖 Alerta Notas UNI: Sistema restablecido y funcionando.")
+                enviar_mensaje_telegram("🤖 Alerta Notas UNI: Sistema activado correctamente para el ciclo 20262.")
             else:
                 with open(NOTAS_TXT, "r", encoding="utf-8") as f:
                     texto_viejo = f.read()
